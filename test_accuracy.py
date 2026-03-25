@@ -342,6 +342,79 @@ class TestCPUDSRealAccuracy:
 
 
 # ---------------------------------------------------------------------------
+# CPU accuracy tests: Double-Double Real
+# ---------------------------------------------------------------------------
+class TestCPUDDRealAccuracy:
+    """Test CPU double-double real Möbius accuracy vs mpmath ground truth."""
+
+    @pytest.fixture(autouse=True)
+    def _coeffs(self):
+        self.a = mb.COEFF_REAL["a"]
+        self.b = mb.COEFF_REAL["b"]
+        self.c = mb.COEFF_REAL["c"]
+        self.d = mb.COEFF_REAL["d"]
+
+    def _measure(self, location):
+        z = mb._make_z_real(location, N_TEST, np.float64)
+        ref = mobius_mpmath(z, self.a, self.b, self.c, self.d)
+        hi, lo = mb.mobius_cpu_dd_real(z, self.a, self.b, self.c, self.d)
+        # DD result: hi is already float64, lo carries extra precision beyond float64
+        # For comparison, hi alone should be at least as good as plain FP64
+        return effective_bits(hi, ref)
+
+    @pytest.mark.parametrize("location", mb.LOCATIONS)
+    def test_dd_real(self, location):
+        bits, p95_re, _ = self._measure(location)
+        # DD should match or beat plain FP64
+        if location == "near_pole":
+            assert bits > 20, f"DD real near_pole: {bits:.1f} bits"
+        else:
+            assert bits > 48, f"DD real {location}: {bits:.1f} bits"
+
+    def test_dd_beats_ds_full(self):
+        """DD (FP64-based) should beat DS-Full (FP32-based) in accuracy."""
+        z = mb._make_z_real("generic", N_TEST, np.float64)
+        ref = mobius_mpmath(z, self.a, self.b, self.c, self.d)
+
+        hi_dd, _ = mb.mobius_cpu_dd_real(z, self.a, self.b, self.c, self.d)
+        bits_dd, _, _ = effective_bits(hi_dd, ref)
+
+        z32 = z.astype(np.float32)
+        ref32 = mobius_mpmath(z32, self.a, self.b, self.c, self.d)
+        hi_ds, lo_ds = mb.mobius_cpu_ds(z32, self.a, self.b, self.c, self.d, "full")
+        bits_ds, _, _ = effective_bits(hi_ds.astype(np.float64) + lo_ds.astype(np.float64), ref32)
+
+        assert bits_dd > bits_ds, (
+            f"DD ({bits_dd:.1f}) should beat DS-Full ({bits_ds:.1f})"
+        )
+
+
+class TestCPUDDComplexAccuracy:
+    """Test CPU double-double complex Möbius accuracy vs mpmath ground truth."""
+
+    @pytest.fixture(autouse=True)
+    def _coeffs(self):
+        self.co = mb.COEFF_COMPLEX
+
+    def _measure(self, location):
+        z = mb._make_z_complex(location, N_TEST, np.complex128)
+        ref = mobius_mpmath_complex(z, self.co["a"], self.co["b"], self.co["c"], self.co["d"])
+        re_hi, re_lo, im_hi, im_lo = mb.mobius_cpu_dd_complex(
+            z.real.copy(), z.imag.copy(),
+            self.co["a"], self.co["b"], self.co["c"], self.co["d"])
+        result = re_hi + 1j * im_hi  # hi word alone is float64
+        return effective_bits_complex(result, ref)
+
+    @pytest.mark.parametrize("location", mb.LOCATIONS)
+    def test_dd_complex(self, location):
+        bits, p95_re, _ = self._measure(location)
+        if location == "near_pole":
+            assert bits > 20, f"DD complex near_pole: {bits:.1f} bits"
+        else:
+            assert bits > 48, f"DD complex {location}: {bits:.1f} bits"
+
+
+# ---------------------------------------------------------------------------
 # CPU accuracy tests: Double-Single Complex
 # ---------------------------------------------------------------------------
 class TestCPUDSComplexAccuracy:
@@ -799,6 +872,25 @@ def print_accuracy_report():
             result = hi.astype(np.float64) + lo.astype(np.float64)
             bits, max_re, med_re = effective_bits(result, ref)
             print(f"{label:<30} {loc:<12} {bits:>10.1f} {max_re:>12.2e} {med_re:>12.2e}")
+
+    # CPU DD Real
+    print("-" * 78)
+    for loc in mb.LOCATIONS:
+        z = mb._make_z_real(loc, N_TEST, np.float64)
+        ref = mobius_mpmath(z, co_r["a"], co_r["b"], co_r["c"], co_r["d"])
+        hi, lo = mb.mobius_cpu_dd_real(z, co_r["a"], co_r["b"], co_r["c"], co_r["d"])
+        bits, max_re, med_re = effective_bits(hi, ref)
+        print(f"{'CPU Real DD (hi only)':<30} {loc:<12} {bits:>10.1f} {max_re:>12.2e} {med_re:>12.2e}")
+
+    # CPU DD Complex
+    for loc in mb.LOCATIONS:
+        z = mb._make_z_complex(loc, N_TEST, np.complex128)
+        ref = mobius_mpmath_complex(z, co_c["a"], co_c["b"], co_c["c"], co_c["d"])
+        rh, rl, ih, il = mb.mobius_cpu_dd_complex(z.real.copy(), z.imag.copy(),
+                                                    co_c["a"], co_c["b"], co_c["c"], co_c["d"])
+        result = rh + 1j * ih
+        bits, max_re, med_re = effective_bits_complex(result, ref)
+        print(f"{'CPU Complex DD (hi only)':<30} {loc:<12} {bits:>10.1f} {max_re:>12.2e} {med_re:>12.2e}")
 
     # GPU (Mac only)
     if IS_MAC:

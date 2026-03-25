@@ -127,6 +127,9 @@ def gather_accuracy():
             hi, lo = mb.mobius_cpu_ds(z32, co_r["a"], co_r["b"], co_r["c"], co_r["d"], variant)
             acc[("real", label, loc)] = eff_bits(hi.astype(np.float64) + lo.astype(np.float64), ref32)
 
+        hi_dd, lo_dd = mb.mobius_cpu_dd_real(z64, co_r["a"], co_r["b"], co_r["c"], co_r["d"])
+        acc[("real", "CPU DD", loc)] = eff_bits(hi_dd, ref)
+
         # GPU
         try:
             import mlx.core as mx
@@ -173,6 +176,10 @@ def gather_accuracy():
                      1j * (ih.astype(np.float64) + il.astype(np.float64))
             acc[("complex", label, loc)] = eff_bits_complex(result, ref)
 
+        rh_dd, rl_dd, ih_dd, il_dd = mb.mobius_cpu_dd_complex(
+            z128.real.copy(), z128.imag.copy(), co_c["a"], co_c["b"], co_c["c"], co_c["d"])
+        acc[("complex", "CPU DD", loc)] = eff_bits_complex(rh_dd + 1j * ih_dd, ref128)
+
         try:
             for vname, vlabel in [("mobius_ds_complex_full", "GPU DS-Full"),
                                   ("mobius_ds_complex_sloppy", "GPU DS-Sloppy"),
@@ -199,6 +206,7 @@ COLORS = {
     "DS-Full":    "#e6550d",
     "DS-Sloppy":  "#fd8d3c",
     "DS-Kahan":   "#fdae6b",
+    "DD":         "#7b4173",
     "hw div":     "#6baed6",
     "rcp+Newton": "#3182bd",
 }

@@ -548,6 +548,138 @@ void mobius_ds_complex_kahan(const float* z_re, const float* z_im,
         quick_two_sum(q_im, ri, &out_im_hi[i], &out_im_lo[i]);
     }
 }
+
+/* ================================================================
+   Double-Double (DD) Möbius — two FP64 words per value
+   ~104-bit mantissa (~31 decimal digits)
+   Same algorithms as DS but with double and fma instead of fmaf.
+   ================================================================ */
+
+static inline void two_sum_d(double a, double b, double *hi, double *lo) {
+    *hi = a + b;
+    double v = *hi - a;
+    *lo = (a - (*hi - v)) + (b - v);
+}
+
+static inline void quick_two_sum_d(double a, double b, double *hi, double *lo) {
+    *hi = a + b;
+    *lo = b - (*hi - a);
+}
+
+static inline void two_product_d(double a, double b, double *hi, double *lo) {
+    *hi = a * b;
+    *lo = fma(a, b, -(*hi));
+}
+
+static inline void dd_add(double a_hi, double a_lo, double b_hi, double b_lo,
+                           double *r_hi, double *r_lo) {
+    double s_hi, s_lo, t_hi, t_lo;
+    two_sum_d(a_hi, b_hi, &s_hi, &s_lo);
+    two_sum_d(a_lo, b_lo, &t_hi, &t_lo);
+    s_lo += t_hi;
+    quick_two_sum_d(s_hi, s_lo, &s_hi, &s_lo);
+    s_lo += t_lo;
+    quick_two_sum_d(s_hi, s_lo, r_hi, r_lo);
+}
+
+static inline void dd_mul(double a_hi, double a_lo, double b_hi, double b_lo,
+                           double *r_hi, double *r_lo) {
+    double p_hi, p_lo;
+    two_product_d(a_hi, b_hi, &p_hi, &p_lo);
+    p_lo += a_hi * b_lo + a_lo * b_hi;
+    quick_two_sum_d(p_hi, p_lo, r_hi, r_lo);
+}
+
+static inline void dd_div(double a_hi, double a_lo, double b_hi, double b_lo,
+                           double *q_hi, double *q_lo) {
+    double q1 = a_hi / b_hi;
+    double p_hi, p_lo;
+    two_product_d(q1, b_hi, &p_hi, &p_lo);
+    double s_hi, s_lo;
+    two_sum_d(a_hi, -p_hi, &s_hi, &s_lo);
+    s_lo += a_lo;
+    s_lo -= p_lo;
+    s_lo -= q1 * b_lo;
+    double q2 = (s_hi + s_lo) / b_hi;
+    quick_two_sum_d(q1, q2, q_hi, q_lo);
+}
+
+/* Real DD Möbius */
+void mobius_dd_real(const double* z, double* out_hi, double* out_lo,
+                    double a, double b, double c, double d, int n) {
+    for (int i = 0; i < n; i++) {
+        double zi = z[i];
+        double az_hi, az_lo;
+        two_product_d(a, zi, &az_hi, &az_lo);
+        double num_hi, num_lo;
+        dd_add(az_hi, az_lo, b, 0.0, &num_hi, &num_lo);
+
+        double cz_hi, cz_lo;
+        two_product_d(c, zi, &cz_hi, &cz_lo);
+        double den_hi, den_lo;
+        dd_add(cz_hi, cz_lo, d, 0.0, &den_hi, &den_lo);
+
+        dd_div(num_hi, num_lo, den_hi, den_lo, &out_hi[i], &out_lo[i]);
+    }
+}
+
+/* Complex DD Möbius */
+void mobius_dd_complex(const double* z_re, const double* z_im,
+                       double* out_re_hi, double* out_re_lo,
+                       double* out_im_hi, double* out_im_lo,
+                       double are, double aim, double bre, double bim,
+                       double cre, double cim, double dre, double dim,
+                       int n) {
+    for (int i = 0; i < n; i++) {
+        double zr = z_re[i], zi = z_im[i];
+
+        /* num = a*z + b */
+        double p1_hi, p1_lo; two_product_d(are, zr, &p1_hi, &p1_lo);
+        double p2_hi, p2_lo; two_product_d(aim, zi, &p2_hi, &p2_lo);
+        double nr_hi, nr_lo;
+        dd_add(p1_hi, p1_lo, -p2_hi, -p2_lo, &nr_hi, &nr_lo);
+        dd_add(nr_hi, nr_lo, bre, 0.0, &nr_hi, &nr_lo);
+
+        double p3_hi, p3_lo; two_product_d(are, zi, &p3_hi, &p3_lo);
+        double p4_hi, p4_lo; two_product_d(aim, zr, &p4_hi, &p4_lo);
+        double ni_hi, ni_lo;
+        dd_add(p3_hi, p3_lo, p4_hi, p4_lo, &ni_hi, &ni_lo);
+        dd_add(ni_hi, ni_lo, bim, 0.0, &ni_hi, &ni_lo);
+
+        /* den = c*z + d */
+        double p5_hi, p5_lo; two_product_d(cre, zr, &p5_hi, &p5_lo);
+        double p6_hi, p6_lo; two_product_d(cim, zi, &p6_hi, &p6_lo);
+        double dr_hi, dr_lo;
+        dd_add(p5_hi, p5_lo, -p6_hi, -p6_lo, &dr_hi, &dr_lo);
+        dd_add(dr_hi, dr_lo, dre, 0.0, &dr_hi, &dr_lo);
+
+        double p7_hi, p7_lo; two_product_d(cre, zi, &p7_hi, &p7_lo);
+        double p8_hi, p8_lo; two_product_d(cim, zr, &p8_hi, &p8_lo);
+        double di_hi, di_lo;
+        dd_add(p7_hi, p7_lo, p8_hi, p8_lo, &di_hi, &di_lo);
+        dd_add(di_hi, di_lo, dim, 0.0, &di_hi, &di_lo);
+
+        /* |den|^2 */
+        double m1_hi, m1_lo; dd_mul(dr_hi, dr_lo, dr_hi, dr_lo, &m1_hi, &m1_lo);
+        double m2_hi, m2_lo; dd_mul(di_hi, di_lo, di_hi, di_lo, &m2_hi, &m2_lo);
+        double mag2_hi, mag2_lo;
+        dd_add(m1_hi, m1_lo, m2_hi, m2_lo, &mag2_hi, &mag2_lo);
+
+        /* out_re = (nr*dr + ni*di) / mag2 */
+        double t1_hi, t1_lo; dd_mul(nr_hi, nr_lo, dr_hi, dr_lo, &t1_hi, &t1_lo);
+        double t2_hi, t2_lo; dd_mul(ni_hi, ni_lo, di_hi, di_lo, &t2_hi, &t2_lo);
+        double ore_hi, ore_lo;
+        dd_add(t1_hi, t1_lo, t2_hi, t2_lo, &ore_hi, &ore_lo);
+        dd_div(ore_hi, ore_lo, mag2_hi, mag2_lo, &out_re_hi[i], &out_re_lo[i]);
+
+        /* out_im = (ni*dr - nr*di) / mag2 */
+        double t3_hi, t3_lo; dd_mul(ni_hi, ni_lo, dr_hi, dr_lo, &t3_hi, &t3_lo);
+        double t4_hi, t4_lo; dd_mul(nr_hi, nr_lo, di_hi, di_lo, &t4_hi, &t4_lo);
+        double oim_hi, oim_lo;
+        dd_add(t3_hi, t3_lo, -t4_hi, -t4_lo, &oim_hi, &oim_lo);
+        dd_div(oim_hi, oim_lo, mag2_hi, mag2_lo, &out_im_hi[i], &out_im_lo[i]);
+    }
+}
 """
 
 _ds_cpu_lib = None
@@ -598,6 +730,30 @@ def _get_ds_cpu_lib():
             ctypes.c_float, ctypes.c_float,  # d_re, d_im
             ctypes.c_int,                     # n
         ]
+
+    # DD real
+    DP = ctypes.POINTER(ctypes.c_double)
+    fn = getattr(_ds_cpu_lib, "mobius_dd_real")
+    fn.restype = None
+    fn.argtypes = [
+        DP, DP, DP,  # z, out_hi, out_lo
+        ctypes.c_double, ctypes.c_double,  # a, b
+        ctypes.c_double, ctypes.c_double,  # c, d
+        ctypes.c_int,
+    ]
+
+    # DD complex
+    fn = getattr(_ds_cpu_lib, "mobius_dd_complex")
+    fn.restype = None
+    fn.argtypes = [
+        DP, DP,         # z_re, z_im
+        DP, DP, DP, DP, # out_re_hi, out_re_lo, out_im_hi, out_im_lo
+        ctypes.c_double, ctypes.c_double,  # a_re, a_im
+        ctypes.c_double, ctypes.c_double,  # b_re, b_im
+        ctypes.c_double, ctypes.c_double,  # c_re, c_im
+        ctypes.c_double, ctypes.c_double,  # d_re, d_im
+        ctypes.c_int,
+    ]
     return _ds_cpu_lib
 
 
@@ -660,6 +816,70 @@ def bench_cpu_ds_complex(variant="full", n=START_N, iters=BENCH_ITERS, location=
     z_im = z_np.imag.copy()
     gt, _ = _timed_cpu(
         lambda: mobius_cpu_ds_complex(z_re, z_im, co["a"], co["b"], co["c"], co["d"], variant),
+        n, iters)
+    return gt
+
+
+# ---------------------------------------------------------------------------
+# CPU Double-Double Möbius (two FP64 words, ~104-bit mantissa)
+# ---------------------------------------------------------------------------
+def mobius_cpu_dd_real(z, a, b, c, d):
+    """CPU double-double real Möbius. Returns (out_hi, out_lo) as float64 arrays."""
+    lib = _get_ds_cpu_lib()
+    n = len(z)
+    z64 = np.ascontiguousarray(z, dtype=np.float64)
+    out_hi = np.empty(n, dtype=np.float64)
+    out_lo = np.empty(n, dtype=np.float64)
+
+    DP = ctypes.POINTER(ctypes.c_double)
+    lib.mobius_dd_real(
+        z64.ctypes.data_as(DP), out_hi.ctypes.data_as(DP), out_lo.ctypes.data_as(DP),
+        ctypes.c_double(a), ctypes.c_double(b),
+        ctypes.c_double(c), ctypes.c_double(d),
+        ctypes.c_int(n))
+    return out_hi, out_lo
+
+
+def mobius_cpu_dd_complex(z_re, z_im, a, b, c, d):
+    """CPU double-double complex Möbius. Returns (re_hi, re_lo, im_hi, im_lo) as float64."""
+    lib = _get_ds_cpu_lib()
+    n = len(z_re)
+    z_re64 = np.ascontiguousarray(z_re, dtype=np.float64)
+    z_im64 = np.ascontiguousarray(z_im, dtype=np.float64)
+    ore_hi = np.empty(n, dtype=np.float64)
+    ore_lo = np.empty(n, dtype=np.float64)
+    oim_hi = np.empty(n, dtype=np.float64)
+    oim_lo = np.empty(n, dtype=np.float64)
+
+    DP = ctypes.POINTER(ctypes.c_double)
+    lib.mobius_dd_complex(
+        z_re64.ctypes.data_as(DP), z_im64.ctypes.data_as(DP),
+        ore_hi.ctypes.data_as(DP), ore_lo.ctypes.data_as(DP),
+        oim_hi.ctypes.data_as(DP), oim_lo.ctypes.data_as(DP),
+        ctypes.c_double(a.real), ctypes.c_double(a.imag),
+        ctypes.c_double(b.real), ctypes.c_double(b.imag),
+        ctypes.c_double(c.real), ctypes.c_double(c.imag),
+        ctypes.c_double(d.real), ctypes.c_double(d.imag),
+        ctypes.c_int(n))
+    return ore_hi, ore_lo, oim_hi, oim_lo
+
+
+DD_CPU_ITERS = 50  # DD is slower than DS
+
+def bench_cpu_dd_real(n=START_N, iters=DD_CPU_ITERS, location="generic"):
+    a, b, c, d = (COEFF_REAL[k] for k in "abcd")
+    z = _make_z_real(location, n, np.float64)
+    gt, _ = _timed_cpu(lambda: mobius_cpu_dd_real(z, a, b, c, d), n, iters)
+    return gt
+
+
+def bench_cpu_dd_complex(n=START_N, iters=DD_CPU_ITERS, location="generic"):
+    co = COEFF_COMPLEX
+    z_np = _make_z_complex(location, n, np.complex128)
+    z_re = z_np.real.copy()
+    z_im = z_np.imag.copy()
+    gt, _ = _timed_cpu(
+        lambda: mobius_cpu_dd_complex(z_re, z_im, co["a"], co["b"], co["c"], co["d"]),
         n, iters)
     return gt
 
@@ -1595,6 +1815,17 @@ def run_all():
         for variant, label in [("full", "DS-Full"), ("sloppy", "DS-Sloppy"), ("kahan", "DS-Kahan")]:
             gt, n = auto_bench(bench_cpu_ds_complex, variant=variant, location=location)
             _save("CPU", f"Complex {label}", gt, f"C compiled, {variant}", n, location)
+
+    print()
+
+    # --- CPU DD benchmarks ---
+    print("--- CPU Double-Double Benchmarks ---")
+    for location in LOCATIONS:
+        gt, n = auto_bench(bench_cpu_dd_real, location=location)
+        _save("CPU", "Real DD", gt, "C compiled, double-double", n, location)
+
+        gt, n = auto_bench(bench_cpu_dd_complex, location=location)
+        _save("CPU", "Complex DD", gt, "C compiled, double-double", n, location)
 
     print()
 

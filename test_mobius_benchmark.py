@@ -233,6 +233,37 @@ class TestCPUDSComplexBenchmarks:
 
 
 # ---------------------------------------------------------------------------
+# CPU DD benchmark smoke tests
+# ---------------------------------------------------------------------------
+class TestCPUDDBenchmarks:
+    def test_dd_real_runs(self):
+        gt = mb.bench_cpu_dd_real(n=1024, iters=10)
+        assert gt > 0
+
+    def test_dd_complex_runs(self):
+        gt = mb.bench_cpu_dd_complex(n=1024, iters=10)
+        assert gt > 0
+
+    def test_dd_real_returns_hi_lo(self):
+        z = np.linspace(-5, 5, 100, dtype=np.float64)
+        hi, lo = mb.mobius_cpu_dd_real(z, 3.0, 1.0, 2.0, 5.0)
+        assert hi.shape == (100,)
+        assert hi.dtype == np.float64
+        ref = mb.mobius_cpu_real(z, 3.0, 1.0, 2.0, 5.0)
+        np.testing.assert_allclose(hi, ref, rtol=1e-14)
+
+    def test_dd_complex_returns_4_arrays(self):
+        z = np.array([1.0+1j, 2.0-0.5j], dtype=np.complex128)
+        co = mb.COEFF_COMPLEX
+        re_hi, re_lo, im_hi, im_lo = mb.mobius_cpu_dd_complex(
+            z.real.copy(), z.imag.copy(), co["a"], co["b"], co["c"], co["d"])
+        assert re_hi.shape == (2,)
+        assert re_hi.dtype == np.float64
+        ref = mb.mobius_cpu_complex(z, co["a"], co["b"], co["c"], co["d"])
+        np.testing.assert_allclose(re_hi + 1j * im_hi, ref, rtol=1e-14)
+
+
+# ---------------------------------------------------------------------------
 # GPU tests (Mac / Metal / MLX)
 # ---------------------------------------------------------------------------
 @pytest.mark.skipif(not IS_MAC, reason="Mac-only tests")
