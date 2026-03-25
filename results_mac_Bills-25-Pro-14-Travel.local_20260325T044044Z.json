@@ -1,0 +1,329 @@
+{
+  "platform": "mac",
+  "hostname": "Bills-25-Pro-14-Travel.local",
+  "timestamp": "2026-03-25T04:40:44.451115+00:00",
+  "cpu": "Apple M5 Max",
+  "gpu": "Apple Silicon GPU (Metal)",
+  "benchmarks": [
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "generic",
+      "n": 2097152,
+      "gtransforms": 3.221,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "generic",
+      "n": 2097152,
+      "gtransforms": 1.65,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "generic",
+      "n": 65536,
+      "gtransforms": 0.604,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "generic",
+      "n": 65536,
+      "gtransforms": 0.493,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "near_pole",
+      "n": 1048576,
+      "gtransforms": 3.24,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "near_pole",
+      "n": 1048576,
+      "gtransforms": 1.625,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "near_pole",
+      "n": 65536,
+      "gtransforms": 0.286,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "near_pole",
+      "n": 65536,
+      "gtransforms": 0.277,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "unit_circle",
+      "n": 8388608,
+      "gtransforms": 3.268,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "unit_circle",
+      "n": 2097152,
+      "gtransforms": 1.605,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "unit_circle",
+      "n": 2097152,
+      "gtransforms": 0.85,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "unit_circle",
+      "n": 1048576,
+      "gtransforms": 0.601,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "large",
+      "n": 4194304,
+      "gtransforms": 3.228,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "large",
+      "n": 2097152,
+      "gtransforms": 1.637,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "large",
+      "n": 65536,
+      "gtransforms": 0.347,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "large",
+      "n": 65536,
+      "gtransforms": 0.233,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "small",
+      "n": 2097152,
+      "gtransforms": 3.186,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "small",
+      "n": 1048576,
+      "gtransforms": 1.622,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "small",
+      "n": 2097152,
+      "gtransforms": 0.846,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "small",
+      "n": 1048576,
+      "gtransforms": 0.596,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 10.678,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "generic",
+      "n": 2097152,
+      "gtransforms": 2.063,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "generic",
+      "n": 8388608,
+      "gtransforms": 31.563,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 18.02,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 10.577,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "near_pole",
+      "n": 2097152,
+      "gtransforms": 2.05,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 41.904,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "near_pole",
+      "n": 8388608,
+      "gtransforms": 20.399,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 9.513,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "unit_circle",
+      "n": 1048576,
+      "gtransforms": 2.017,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 26.573,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 15.88,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "large",
+      "n": 8388608,
+      "gtransforms": 10.451,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "large",
+      "n": 2097152,
+      "gtransforms": 2.046,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "large",
+      "n": 8388608,
+      "gtransforms": 27.947,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "large",
+      "n": 16777216,
+      "gtransforms": 23.499,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "small",
+      "n": 4194304,
+      "gtransforms": 10.072,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "small",
+      "n": 1048576,
+      "gtransforms": 2.016,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 40.595,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 20.027,
+      "notes": "Metal rcp + 1 Newton"
+    }
+  ]
+}

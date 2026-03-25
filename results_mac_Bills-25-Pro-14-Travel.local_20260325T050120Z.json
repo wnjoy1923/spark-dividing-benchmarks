@@ -1,0 +1,569 @@
+{
+  "platform": "mac",
+  "hostname": "Bills-25-Pro-14-Travel.local",
+  "timestamp": "2026-03-25T05:01:20.499008+00:00",
+  "cpu": "Apple M5 Max",
+  "gpu": "Apple Silicon GPU (Metal)",
+  "benchmarks": [
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "generic",
+      "n": 4194304,
+      "gtransforms": 3.303,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "generic",
+      "n": 2097152,
+      "gtransforms": 1.65,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "generic",
+      "n": 65536,
+      "gtransforms": 0.626,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "generic",
+      "n": 65536,
+      "gtransforms": 0.495,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "near_pole",
+      "n": 4194304,
+      "gtransforms": 3.296,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "near_pole",
+      "n": 1048576,
+      "gtransforms": 1.645,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "near_pole",
+      "n": 65536,
+      "gtransforms": 0.334,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "near_pole",
+      "n": 65536,
+      "gtransforms": 0.282,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "unit_circle",
+      "n": 1048576,
+      "gtransforms": 3.29,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "unit_circle",
+      "n": 2097152,
+      "gtransforms": 1.634,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "unit_circle",
+      "n": 4194304,
+      "gtransforms": 0.856,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "unit_circle",
+      "n": 2097152,
+      "gtransforms": 0.6,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "large",
+      "n": 4194304,
+      "gtransforms": 3.29,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "large",
+      "n": 2097152,
+      "gtransforms": 1.623,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "large",
+      "n": 65536,
+      "gtransforms": 0.311,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "large",
+      "n": 65536,
+      "gtransforms": 0.23,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP32",
+      "location": "small",
+      "n": 2097152,
+      "gtransforms": 3.239,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real FP64",
+      "location": "small",
+      "n": 2097152,
+      "gtransforms": 1.62,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex64",
+      "location": "small",
+      "n": 524288,
+      "gtransforms": 0.868,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Complex128",
+      "location": "small",
+      "n": 2097152,
+      "gtransforms": 0.6,
+      "notes": "NumPy vectorized"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Full",
+      "location": "generic",
+      "n": 8388608,
+      "gtransforms": 0.935,
+      "notes": "C compiled, full"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Sloppy",
+      "location": "generic",
+      "n": 8388608,
+      "gtransforms": 1.328,
+      "notes": "C compiled, sloppy"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Kahan",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 2.0,
+      "notes": "C compiled, kahan"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Full",
+      "location": "near_pole",
+      "n": 4194304,
+      "gtransforms": 0.938,
+      "notes": "C compiled, full"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Sloppy",
+      "location": "near_pole",
+      "n": 8388608,
+      "gtransforms": 1.331,
+      "notes": "C compiled, sloppy"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Kahan",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 1.993,
+      "notes": "C compiled, kahan"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Full",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 0.935,
+      "notes": "C compiled, full"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Sloppy",
+      "location": "unit_circle",
+      "n": 8388608,
+      "gtransforms": 1.33,
+      "notes": "C compiled, sloppy"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Kahan",
+      "location": "unit_circle",
+      "n": 2097152,
+      "gtransforms": 1.994,
+      "notes": "C compiled, kahan"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Full",
+      "location": "large",
+      "n": 4194304,
+      "gtransforms": 0.935,
+      "notes": "C compiled, full"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Sloppy",
+      "location": "large",
+      "n": 16777216,
+      "gtransforms": 1.325,
+      "notes": "C compiled, sloppy"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Kahan",
+      "location": "large",
+      "n": 16777216,
+      "gtransforms": 1.995,
+      "notes": "C compiled, kahan"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Full",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 0.933,
+      "notes": "C compiled, full"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Sloppy",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 1.329,
+      "notes": "C compiled, sloppy"
+    },
+    {
+      "device": "CPU",
+      "format": "Real DS-Kahan",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 1.995,
+      "notes": "C compiled, kahan"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 10.659,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "generic",
+      "n": 1048576,
+      "gtransforms": 2.014,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 26.519,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 23.531,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Full",
+      "location": "generic",
+      "n": 8388608,
+      "gtransforms": 20.191,
+      "notes": "Metal Full DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Sloppy",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 28.748,
+      "notes": "Metal Sloppy DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Kahan",
+      "location": "generic",
+      "n": 16777216,
+      "gtransforms": 25.65,
+      "notes": "Metal Kahan DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 10.981,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "near_pole",
+      "n": 1048576,
+      "gtransforms": 2.016,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "near_pole",
+      "n": 8388608,
+      "gtransforms": 28.787,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 11.884,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Full",
+      "location": "near_pole",
+      "n": 4194304,
+      "gtransforms": 16.826,
+      "notes": "Metal Full DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Sloppy",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 29.315,
+      "notes": "Metal Sloppy DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Kahan",
+      "location": "near_pole",
+      "n": 16777216,
+      "gtransforms": 23.93,
+      "notes": "Metal Kahan DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 10.184,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "unit_circle",
+      "n": 1048576,
+      "gtransforms": 1.959,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 38.21,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 15.367,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Full",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 25.453,
+      "notes": "Metal Full DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Sloppy",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 17.646,
+      "notes": "Metal Sloppy DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Kahan",
+      "location": "unit_circle",
+      "n": 16777216,
+      "gtransforms": 22.386,
+      "notes": "Metal Kahan DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "large",
+      "n": 8388608,
+      "gtransforms": 9.451,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "large",
+      "n": 1048576,
+      "gtransforms": 2.019,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "large",
+      "n": 16777216,
+      "gtransforms": 37.538,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "large",
+      "n": 16777216,
+      "gtransforms": 18.262,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Full",
+      "location": "large",
+      "n": 8388608,
+      "gtransforms": 21.564,
+      "notes": "Metal Full DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Sloppy",
+      "location": "large",
+      "n": 16777216,
+      "gtransforms": 25.686,
+      "notes": "Metal Sloppy DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Kahan",
+      "location": "large",
+      "n": 8388608,
+      "gtransforms": 22.364,
+      "notes": "Metal Kahan DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (hw div)",
+      "location": "small",
+      "n": 4194304,
+      "gtransforms": 10.155,
+      "notes": "MLX native"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (hw div)",
+      "location": "small",
+      "n": 1048576,
+      "gtransforms": 1.994,
+      "notes": "MLX decomposed"
+    },
+    {
+      "device": "GPU",
+      "format": "Real FP32 (rcp+Newton)",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 36.802,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Complex64 (rcp+Newton)",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 15.405,
+      "notes": "Metal rcp + 1 Newton"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Full",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 21.103,
+      "notes": "Metal Full DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Sloppy",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 23.489,
+      "notes": "Metal Sloppy DS (rcp+Newton)"
+    },
+    {
+      "device": "GPU",
+      "format": "Real DS-Kahan",
+      "location": "small",
+      "n": 16777216,
+      "gtransforms": 30.824,
+      "notes": "Metal Kahan DS (rcp+Newton)"
+    }
+  ]
+}
